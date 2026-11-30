@@ -2,6 +2,7 @@
 
 | Pasta / arquivo | Conteúdo |
 |---|---|
+| [`desenvolvimento/EXERCICIOS_DECIA.md`](desenvolvimento/EXERCICIOS_DECIA.md) | 20 exercícios do domínio à interface e ao banco, com critérios de aceite e configuração do MySQL no GitHub Codespaces |
 | [`arquitetura/ARQUITETURA.md`](arquitetura/ARQUITETURA.md) | Plano de arquitetura v1: módulos `ws-*`, persistência poliglota, segurança, gate de CI, AiEngine, ordem de implementação |
 | [`arquitetura/TAXONOMIA.md`](arquitetura/TAXONOMIA.md) | Taxonomia completa: 12 contextos, todas as entidades e atributos, enums, equivalência FAI → Work Station |
 | [`arquitetura/ATORES_E_ATRIBUTOS.md`](arquitetura/ATORES_E_ATRIBUTOS.md) | Taxonomia de atores (pessoas, papéis globais e contextuais, IA, agendador, sistemas externos) e de atributos (12 categorias, 8 facetas, LGPD); ids de ator dos diagramas de casos de uso |
