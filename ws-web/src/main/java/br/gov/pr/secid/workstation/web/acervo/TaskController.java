@@ -71,13 +71,13 @@ public class TaskController {
      * como objeto JSON de textos ({@code formatDetailsJson}) com só as chaves da variante — 422 VALIDACAO para variante de outra família
      * ou chave/valor fora do catálogo, 400 FORMATO_DETALHES_INVALIDO para JSON que não é objeto de textos.
      */
-    public record TaskRequest(@Size(max = 200) String title, @Size(max = 20000) String descriptionMd, TaskType type, TaskCategory category,
+    public record TaskRequest(@Size(max = 200) String title, @Size(max = 20000) String descriptionMd, @Size(max = 840000) String summary, TaskType type, TaskCategory category,
                               Priority priority, LocalDate dueAt, UUID responsibleId, AccessClassification accessClass, Visibility visibility,
                               @Size(max = 500) String objective, WorkArea area, List<Deliverable> deliverables, List<Criterion> acceptanceCriteria,
                               List<Reference> references, Map<String, String> extensions, Boolean draft, Long version,
                               FormatFamily formatFamily, @Size(max = 10) String formatVariant, @Size(max = 4000) String formatDetailsJson) {
         TaskInput toInput() {
-            return new TaskInput(title, descriptionMd, type, category, priority, dueAt, responsibleId, accessClass, visibility, objective, area,
+            return new TaskInput(title, descriptionMd, summary, type, category, priority, dueAt, responsibleId, accessClass, visibility, objective, area,
                     deliverables, acceptanceCriteria, references, extensions, draft, formatFamily, formatVariant, formatDetailsJson);
         }
     }
