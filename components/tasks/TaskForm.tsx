@@ -51,10 +51,14 @@ import { useViewer } from "@/lib/viewer/ViewerProvider";
 import { ImportFrom } from "@/components/connectors/ImportFrom";
 import { TaskAssist } from "./TaskAssist";
 
+const ACCENT_COLORS = ["AZUL", "VERDE", "LARANJA"] as const;
+type TaskAccentColor = (typeof ACCENT_COLORS)[number];
+
 interface FormState {
   title: string;
   type: TaskTypeName | "";
   category: TaskCategoryName | "";
+  accentColor: TaskAccentColor | "";
   area: WorkArea | "";
   objective: string;
   descriptionMd: string;
