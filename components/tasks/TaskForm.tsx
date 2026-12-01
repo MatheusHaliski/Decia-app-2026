@@ -562,6 +562,28 @@ export function TaskForm({ mode, initial, onSaved, templateId, draftId: draftIdP
               {({ id }) => <Select id={id} value={form.priority} onChange={(e) => set("priority", e.target.value as PriorityName)} options={PRIORITIES.map((v) => ({ value: v, label: t(`tasks.priority.${v}`) }))} />}
             </Field>
           </div>
+          <div data-field="accentColor">
+  <Field label={t("taskForm.accentColor")} error={err("accentColor")}>
+    {({ id, describedBy, invalid }) => (
+      <Select
+        id={id}
+        aria-describedby={describedBy}
+        invalid={invalid}
+        value={form.accentColor}
+        onChange={(e) =>
+          set("accentColor", e.currentTarget.value as TaskAccentColor | "")
+        }
+        options={[
+          { value: "", label: t("taskForm.accentColors.none") },
+          ...ACCENT_COLORS.map((color) => ({
+            value: color,
+            label: t(`taskForm.accentColors.${color}`),
+          })),
+        ]}
+      />
+    )}
+  </Field>
+</div>
         </div>
       </FormSection>
 
