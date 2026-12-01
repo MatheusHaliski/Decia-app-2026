@@ -684,6 +684,11 @@ export function TaskForm({ mode, initial, onSaved, templateId, draftId: draftIdP
               {({ id, describedBy, invalid }) => <Input id={id} inputMode="decimal" aria-describedby={describedBy} invalid={invalid} value={form.extra.estimatedHours} maxLength={8} onChange={(e) => setExtra("estimatedHours", e.target.value)} />}
             </Field>
           </div>
+           <div data-field="estimatedMinutes">
+            <Field label={t("taskForm.estimatedMinutes")} error={err("estimatedMinutes")}>
+              {({ id, describedBy, invalid }) => <Input id={id} inputMode="decimal" aria-describedby={describedBy} invalid={invalid} value={form.extra.estimatedMinutes} maxLength={8} onChange={(e) => setExtra("estimatedMinutes", e.target.value)} />}
+            </Field>
+          </div>
           <div data-field="amount">
             <Field label={t("taskForm.amount")} hint={t("taskForm.amountHint")} error={err("amount")}>
               {({ id, describedBy, invalid }) => <Input id={id} inputMode="decimal" aria-describedby={describedBy} invalid={invalid} value={form.extra.amount} maxLength={20} onChange={(e) => setExtra("amount", e.target.value)} />}
