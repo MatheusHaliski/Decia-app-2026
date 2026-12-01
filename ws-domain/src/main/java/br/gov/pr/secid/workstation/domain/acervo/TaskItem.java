@@ -31,7 +31,7 @@ public record TaskItem(
         @Attr(value = "dono", ref = "users", onDelete = OnDelete.CASCADE) UUID ownerId,
         @Attr(value = "departamento", opt = true, ref = "departments", onDelete = OnDelete.RESTRICT) UUID departmentId,
         @Attr(value = "título", len = 200) String title,
-        @Attr(value = "resumo em 3 linhas (IA)", opt = true, sql = "TEXT") String summary,
+        @Attr(value = "resumo em 120 linhas (IA)", opt = true, sql = "TEXT") String summary,
         @Attr(value = "descrição em Markdown", opt = true, sql = "MEDIUMTEXT") String descriptionMd,
         @Attr("tipo") TaskType type,
         @Attr(value = "categoria documental", opt = true) TaskCategory category,
