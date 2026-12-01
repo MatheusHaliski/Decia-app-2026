@@ -9,7 +9,7 @@ public class UserPreferences {
     private long version;
     private String theme = "AUTO";
     private String language = "PT_BR";
-    private String density = "NORMAL";
+    private Enum density = {"NORMAL", "COMPACTA", "PADRAO", "COMFORTAVEL"};
     private BigDecimal fontScale = BigDecimal.ONE;
     private boolean reduceMotion;
     private String deskSkin = "PAPEL";
