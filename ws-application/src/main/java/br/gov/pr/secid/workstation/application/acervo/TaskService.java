@@ -96,7 +96,7 @@ public class TaskService {
      * (RF20.CA11, RF41.CA04) vem como regra do catálogo, data de início e vencimento calculado; todos nulos quando não há.
      */
     public record TaskView(UUID id, long version, UUID ownerId, UUID departmentId, String title, String descriptionMd, String summary,Int EstimatedMinutes, TaskType type,
-                           TaskCategory category, Priority priority, TaskState state, LocalDate dueAt, UUID responsibleId,
+                           TaskCategory category, TaskAccentColor accentColor, Priority priority, TaskState state, LocalDate dueAt, UUID responsibleId,
                            AccessClassification accessClass, Visibility visibility, SourceKind sourceKind, LinkMode linkMode, String sourceRef,
                            UUID blockedByTaskId, UUID blockedByUserId, String blockReason,
                            String objective, WorkArea area, List<Deliverable> deliverables, List<Criterion> acceptanceCriteria,
