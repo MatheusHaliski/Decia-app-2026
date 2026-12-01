@@ -184,7 +184,7 @@ public record TaskItem(
     public TaskItem withDetails(String newTitle, String newDescriptionMd, TaskType newType, TaskCategory newCategory, Priority newPriority,
                                 LocalDate newDueAt, UUID newResponsibleId, AccessClassification newAccessClass, Visibility newVisibility) {
         return new TaskItem(id, ownerId, departmentId, newTitle, summary, newDescriptionMd, newType, newCategory, subcategory, processTags,
-                natureTags, newAccessClass, format, effortSize, estimatedHours, estimatedMinutes, amountInvolved, origin, sourceKind, sourceRef, linkMode, orgEntityId,
+                natureTags, newAccessClass, format, effortSize, estimatedHours, estimatedMinutes, accentColor, amountInvolved, origin, sourceKind, sourceRef, linkMode, orgEntityId,
                 newResponsibleId, newDueAt, legalDeadlineRuleId, legalDeadlineBaseDate, legalDueAt, legalOverrideReason, newPriority, state,
                 blockedByTaskId, blockedByUserId, blockReason, docSituation, receivedAt, senderOrigin, protocolNumber, retentionPolicyJson,
                 newVisibility, favorite, offeredInCounter, aiGenerated, aiInferenceId, aiConfidenceJson, thumbnailUrl, coverUrl, coverMode, cardSkin,
@@ -206,7 +206,7 @@ public record TaskItem(
         }
         return new TaskItem(id, ownerId, departmentId, title, summary, descriptionMd, type, category, subcategory, processTags, natureTags,
                 accessClass, format, effortSize, estimatedHours, estimatedMinutes, amountInvolved, origin, sourceKind, sourceRef, linkMode, orgEntityId, responsibleId,
-                dueAt, ruleId, baseDate, due, null, priority, state, blockedByTaskId, blockedByUserId, blockReason, docSituation, receivedAt,
+                dueAt, ruleId, baseDate, due, null, priority, state, blockedByTaskId, accentColor, blockedByUserId, blockReason, docSituation, receivedAt,
                 senderOrigin, protocolNumber, retentionPolicyJson, visibility, favorite, offeredInCounter, aiGenerated, aiInferenceId,
                 aiConfidenceJson, thumbnailUrl, coverUrl, coverMode, cardSkin, tags, notes, originalTaskId, sourceProjectId, checklistItemId,
                 reuseCount, projectUsageCount, likesCount, commentsCount, savesCount, sharesCount, remixesCount, viewsCount, sealIdsJson,
@@ -228,7 +228,7 @@ public record TaskItem(
             throw new IllegalArgumentException("VALIDACAO: detalhes do formato ≤ " + DeliveryFormats.MAX_DETAILS_JSON);
         }
         return new TaskItem(id, ownerId, departmentId, title, summary, descriptionMd, type, category, subcategory, processTags, natureTags,
-                accessClass, format, effortSize, estimatedHours, estimatedMinutes, amountInvolved, origin, sourceKind, sourceRef, linkMode, orgEntityId, responsibleId,
+                accessClass, format, effortSize, estimatedHours, estimatedMinutes, accentColor, amountInvolved, origin, sourceKind, sourceRef, linkMode, orgEntityId, responsibleId,
                 dueAt, legalDeadlineRuleId, legalDeadlineBaseDate, legalDueAt, legalOverrideReason, priority, state, blockedByTaskId, blockedByUserId,
                 blockReason, docSituation, receivedAt, senderOrigin, protocolNumber, retentionPolicyJson, visibility, favorite, offeredInCounter,
                 aiGenerated, aiInferenceId, aiConfidenceJson, thumbnailUrl, coverUrl, coverMode, cardSkin, tags, notes, originalTaskId, sourceProjectId,
@@ -238,7 +238,7 @@ public record TaskItem(
 
     private TaskItem withState(TaskState next, UUID byTask, UUID byUser, String reason) {
         return new TaskItem(id, ownerId, departmentId, title, summary, descriptionMd, type, category, subcategory, processTags, natureTags,
-                accessClass, format, effortSize, estimatedHours, estimatedMinutes, amountInvolved, origin, sourceKind, sourceRef, linkMode, orgEntityId, responsibleId,
+                accessClass, format, effortSize, estimatedHours, estimatedMinutes, accentColor, amountInvolved, origin, sourceKind, sourceRef, linkMode, orgEntityId, responsibleId,
                 dueAt, legalDeadlineRuleId, legalDeadlineBaseDate, legalDueAt, legalOverrideReason, priority, next, byTask, byUser, reason,
                 docSituation, receivedAt, senderOrigin, protocolNumber, retentionPolicyJson, visibility, favorite,
                 next == TaskState.OFERECIDA || (offeredInCounter && next != TaskState.DISPONIVEL && next != TaskState.MODELO_PUBLICO),
