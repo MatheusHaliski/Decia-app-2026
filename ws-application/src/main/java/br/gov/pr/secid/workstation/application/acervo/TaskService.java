@@ -79,7 +79,7 @@ public class TaskService {
     }
 
     /** Entrada do criador/edição. {@code draft} só vale na criação: falso publica para o próprio acervo como DISPONIVEL (A realizar). */
-    public record TaskInput(String title, String descriptionMd,  String summary, Int EstimatedMinutes, TaskType type, TaskCategory category, Priority priority, LocalDate dueAt,
+    public record TaskInput(String title, String descriptionMd,  String summary, Int EstimatedMinutes, TaskAccentColor accentColor, TaskType type, TaskCategory category, Priority priority, LocalDate dueAt,
                             UUID responsibleId, AccessClassification accessClass, Visibility visibility, String objective, WorkArea area,
                             List<Deliverable> deliverables, List<Criterion> acceptanceCriteria, List<Reference> references,
                             Map<String, String> extensions, Boolean draft, FormatFamily formatFamily, String formatVariant,
