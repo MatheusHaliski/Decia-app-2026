@@ -9,7 +9,7 @@ import { FIELD_INDEX } from "@/lib/tasks/fieldIndex.gen";
 
 export const THEMES = ["auto", "claro", "escuro", "contraste", "terminal"] as const;
 export type Theme = (typeof THEMES)[number];
-export const DENSITIES = ["compacta", "normal", "confortavel"] as const;
+export const DENSITIES = ["compacta", "padrao", "confortavel"] as const;
 export type Density = (typeof DENSITIES)[number];
 export const FONT_SCALES = [90, 100, 112, 125] as const;
 export type FontScale = (typeof FONT_SCALES)[number];
