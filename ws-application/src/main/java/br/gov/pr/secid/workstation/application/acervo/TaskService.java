@@ -79,7 +79,7 @@ public class TaskService {
     }
 
     /** Entrada do criador/edição. {@code draft} só vale na criação: falso publica para o próprio acervo como DISPONIVEL (A realizar). */
-    public record TaskInput(String title, String descriptionMd, TaskType type, TaskCategory category, Priority priority, LocalDate dueAt,
+    public record TaskInput(String title, String descriptionMd,  String summary, TaskType type, TaskCategory category, Priority priority, LocalDate dueAt,
                             UUID responsibleId, AccessClassification accessClass, Visibility visibility, String objective, WorkArea area,
                             List<Deliverable> deliverables, List<Criterion> acceptanceCriteria, List<Reference> references,
                             Map<String, String> extensions, Boolean draft, FormatFamily formatFamily, String formatVariant,
@@ -95,7 +95,7 @@ public class TaskService {
      * e {@code sourceRef} dizem de onde a tarefa veio (conectores: a URL web do item externo; nulos/MANUAL na tarefa digitada). O prazo legal
      * (RF20.CA11, RF41.CA04) vem como regra do catálogo, data de início e vencimento calculado; todos nulos quando não há.
      */
-    public record TaskView(UUID id, long version, UUID ownerId, UUID departmentId, String title, String descriptionMd, TaskType type,
+    public record TaskView(UUID id, long version, UUID ownerId, UUID departmentId, String title, String descriptionMd, String summary, TaskType type,
                            TaskCategory category, Priority priority, TaskState state, LocalDate dueAt, UUID responsibleId,
                            AccessClassification accessClass, Visibility visibility, SourceKind sourceKind, LinkMode linkMode, String sourceRef,
                            UUID blockedByTaskId, UUID blockedByUserId, String blockReason,
@@ -111,7 +111,7 @@ public class TaskService {
      * INTERNO — quem importou decide depois se compartilha.
      */
     public record SourcedTaskInput(String title, TaskType type, String format, SourceKind sourceKind, String sourceRef, LinkMode linkMode,
-                                   String descriptionMd, List<Reference> references) {
+                                   String descriptionMd,  String summary, List<Reference> references) {
     }
 
     @Transactional
