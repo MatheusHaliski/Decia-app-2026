@@ -77,6 +77,7 @@ public record TaskItem(
         @Attr(value = "skin do card", opt = true, len = 40) String cardSkin,
         @Attr(value = "etiquetas livres", opt = true, col = "tags_json") Set<String> tags,
         @Attr(value = "anotações", opt = true, sql = "TEXT") String notes,
+        @Attr(value = "cor de destaque", opt = true, col = "accent_color") TaskAccentColor accentColor,
         @Attr(value = "tarefa original (crédito de remix/extração)", opt = true, ref = "tasks", onDelete = OnDelete.SET_NULL) UUID originalTaskId,
         @Attr(value = "projeto de origem quando EXTRAIDA_DE_PROJETO", opt = true, ref = "project_schemes", onDelete = OnDelete.SET_NULL) UUID sourceProjectId,
         @Attr(value = "item do checklist que a originou (RF32.CA03)", opt = true, ref = "compliance_items", onDelete = OnDelete.SET_NULL) UUID checklistItemId,
