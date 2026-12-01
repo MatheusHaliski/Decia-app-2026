@@ -183,7 +183,7 @@ public record TaskItem(
     public TaskItem withDetails(String newTitle, String newDescriptionMd, TaskType newType, TaskCategory newCategory, Priority newPriority,
                                 LocalDate newDueAt, UUID newResponsibleId, AccessClassification newAccessClass, Visibility newVisibility) {
         return new TaskItem(id, ownerId, departmentId, newTitle, summary, newDescriptionMd, newType, newCategory, subcategory, processTags,
-                natureTags, newAccessClass, format, effortSize, estimatedHours, amountInvolved, origin, sourceKind, sourceRef, linkMode, orgEntityId,
+                natureTags, newAccessClass, format, effortSize, estimatedHours, estimatedMinutes, amountInvolved, origin, sourceKind, sourceRef, linkMode, orgEntityId,
                 newResponsibleId, newDueAt, legalDeadlineRuleId, legalDeadlineBaseDate, legalDueAt, legalOverrideReason, newPriority, state,
                 blockedByTaskId, blockedByUserId, blockReason, docSituation, receivedAt, senderOrigin, protocolNumber, retentionPolicyJson,
                 newVisibility, favorite, offeredInCounter, aiGenerated, aiInferenceId, aiConfidenceJson, thumbnailUrl, coverUrl, coverMode, cardSkin,
