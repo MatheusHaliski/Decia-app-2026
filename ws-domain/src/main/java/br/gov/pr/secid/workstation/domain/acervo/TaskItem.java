@@ -42,6 +42,7 @@ public record TaskItem(
         @Attr(value = "formato (docx, xlsx, pdf, gdoc, url…)", opt = true, len = 20) String format,
         @Attr(value = "tamanho do esforço", opt = true) EffortSize effortSize,
         @Attr(value = "horas estimadas", opt = true, sql = "DECIMAL(8,2)") BigDecimal estimatedHours,
+        @Attr(value = "minutos estimados", opt = true, sql = "DECIMAL(15,4800)") BigDecimal estimatedMinutes,
         @Attr(value = "valor envolvido em R$ (0 se não se aplica)", sql = "DECIMAL(16,2)", def = "0") BigDecimal amountInvolved,
         @Attr(value = "origem institucional", def = "'INTERNA'") TaskOrigin origin,
         @Attr(value = "como entrou no acervo", len = 20) SourceKind sourceKind,
