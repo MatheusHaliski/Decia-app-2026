@@ -26,7 +26,11 @@ const SKELETON_TABS = new Set(["privacidade"]);
 const ConnectorsPanel = dynamic(() => import("@/components/connectors/ConnectorsPanel").then((m) => m.ConnectorsPanel), { loading: () => <LoadingState /> });
 // Profissão preferida (RF81, D-147/D-148): o autocompletar usa o catálogo de ramos, que é grande — carregado só com a aba Trabalho
 const OccupationSettingsCard = dynamic(() => import("@/components/career/OccupationSettingsCard").then((m) => m.OccupationSettingsCard), { loading: () => <LoadingState /> });
-
+const DENSITY_PREVIEW_GAP: Record<Density, string> = {
+  compacta: "gap-0.5",
+  normal: "gap-1",
+  confortavel: "gap-2",
+};
 function Appearance() {
   const { t, locales } = useI18n();
   const { prefs, update, reset, resolvedTheme } = usePreferences();
@@ -55,8 +59,26 @@ function Appearance() {
       </Card>
       <div className="grid gap-[var(--ws-space-4)] md:grid-cols-2">
         <Card title={t("settings.density")}>
-          <RadioCards label={t("settings.density")} value={prefs.density} onValueChange={(v) => update({ density: v as Density })} columns={3} options={DENSITIES.map((d) => ({ value: d, label: t(`density.${d}`) }))} />
-        </Card>
+  <RadioCards
+    label={t("settings.density")}
+    value={prefs.density}
+    onValueChange={(value) => update({ density: value as Density })}
+    columns={3}
+    options={DENSITIES.map((density) => ({
+      value: density,
+      label: t(`density.${density}`),
+      preview: (
+        <span
+          className={`flex h-full flex-col justify-center px-2 ${DENSITY_PREVIEW_GAP[density]}`}
+        >
+          <span className="h-1 w-3/4 rounded-full bg-ws-border-strong" />
+          <span className="h-1 w-1/2 rounded-full bg-ws-border-strong" />
+          <span className="h-1 w-2/3 rounded-full bg-ws-border-strong" />
+        </span>
+      ),
+    }))}
+  />
+</Card>
         <Card title={t("settings.fontScale")}>
           <RadioCards label={t("settings.fontScale")} value={String(prefs.fontScale)} onValueChange={(v) => update({ fontScale: Number(v) as FontScale })} columns={4} options={FONT_SCALES.map((f) => ({ value: String(f), label: `${f}%` }))} />
         </Card>
