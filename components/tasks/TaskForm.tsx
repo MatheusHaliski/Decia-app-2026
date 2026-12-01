@@ -488,7 +488,7 @@ export function TaskForm({ mode, initial, onSaved, templateId, draftId: draftIdP
   const rule = rules?.find((r) => r.id === form.legal.ruleId);
   const legalPreview = rule && form.legal.baseDate && /^\d{4}-\d{2}-\d{2}$/.test(form.legal.baseDate) ? legalDueDate(form.legal.baseDate, rule.days ?? 0, !!rule.businessDays) : null;
   const sortedRules = useMemo(() => [...(rules ?? [])].sort((a, b) => Number(b.category === form.category) - Number(a.category === form.category)), [rules, form.category]);
-  const suggested = suggestEffort(form.extra.estimatedHours);
+  const suggested = suggestEffort(form.extra.estimatedMinutes);
   const external = form.extra.origin !== "INTERNA";
   const toggleTag = <T extends string>(list: T[], v: T, on: boolean) => (on ? [...list, v].slice(0, MAX_TAGS) : list.filter((x) => x !== v));
   return (
