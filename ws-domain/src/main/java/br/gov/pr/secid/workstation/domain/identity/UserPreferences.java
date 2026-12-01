@@ -9,7 +9,11 @@ public class UserPreferences {
     private long version;
     private String theme = "AUTO";
     private String language = "PT_BR";
-    private Enum density = {"NORMAL", "COMPACTA", "PADRAO", "COMFORTAVEL"};
+    public enum Density {
+        COMPACTA,
+        PADRAO,
+        CONFORTAVEL
+    }
     private BigDecimal fontScale = BigDecimal.ONE;
     private boolean reduceMotion;
     private String deskSkin = "PAPEL";
@@ -19,7 +23,11 @@ public class UserPreferences {
     private int wipLimit = 3;
     private String dashboardLayoutJson;
     private String aiModeDefault = "ECONOMIA";
+     private Density density = Density.PADRAO;
 
+    public Density getDensity() {
+        return density;
+    }
     public UUID getUserId() {
         return userId;
     }
