@@ -265,10 +265,19 @@ export function validateTaskForm(v: TaskFormValues, opts: ValidateOptions): Part
     const h = Number(x.estimatedHours.replace(",", "."));
     if (!Number.isFinite(h) || h <= 0 || h > MAX_HOURS) e.estimatedHours = "taskForm.err.hours";
   }
-   if (x.estimatedMinutes.trim()) {
-    const h = Number(x.estimatedMinutes.replace(",", "."));
-    if (!Number.isFinite(h) || h <= 0 || h > MAX_MINUTES) e.estimatedMinutes = "taskForm.err.minutes";
+  const rawMinutes = x.estimatedMinutes.trim();
+
+if (rawMinutes !== "") {
+  const minutes = Number(rawMinutes);
+
+  if (
+    !/^\d+$/.test(rawMinutes) ||
+    minutes < 15 ||
+    minutes > MAX_MINUTES
+  ) {
+    e.estimatedMinutes = "taskForm.err.minutes";
   }
+}
   if (x.amount.trim()) {
     const a = parseAmount(x.amount);
     if (!Number.isFinite(a) || a < 0) e.amount = "taskForm.err.amount";
