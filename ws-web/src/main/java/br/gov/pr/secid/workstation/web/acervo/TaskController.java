@@ -75,7 +75,7 @@ public class TaskController {
     public record TaskRequest(@Size(max = 200) String title,
     @Size(max = 20_000) String descriptionMd,
     @Size(max = 120) String summary,
-    @Min(15) @Max(4_800) Integer estimatedMinutes,TaskType type, TaskCategory category,
+    @Min(15) @Max(4_800) Integer estimatedMinutes,TaskType type, TaskAccentColor accentColor, TaskCategory category,
                               Priority priority, LocalDate dueAt, UUID responsibleId, AccessClassification accessClass, Visibility visibility,
                               @Size(max = 500) String objective, WorkArea area, List<Deliverable> deliverables, List<Criterion> acceptanceCriteria,
                               List<Reference> references, Map<String, String> extensions, Boolean draft, Long version,
