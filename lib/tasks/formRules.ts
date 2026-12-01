@@ -48,6 +48,7 @@ export const MAX_DELIVERABLES = 20;
 export const MAX_CRITERIA = 30;
 export const MAX_REFERENCES = 20;
 export const MAX_HOURS = 9999;
+export const MAX_MINUTES = 60;
 
 /** Chaves de `extensions` reservadas para os campos do Acervo sem coluna no contrato. */
 export const EXTRA_KEYS = {
