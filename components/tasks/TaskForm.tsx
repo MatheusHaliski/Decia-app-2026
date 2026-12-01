@@ -58,6 +58,7 @@ interface FormState {
   area: WorkArea | "";
   objective: string;
   descriptionMd: string;
+  summary: string;
   priority: PriorityName;
   dueAt: string;
   /** responsável persistido; só muda quando a pessoa usa a opção (nunca por depender de /api/me ter respondido) */
@@ -78,7 +79,7 @@ interface FormState {
 }
 
 const emptyForm = (): FormState => ({
-  title: "", type: "", category: "", area: "", objective: "", descriptionMd: "", priority: "MEDIA", dueAt: "", responsibleId: "",
+  title: "", type: "", category: "", area: "", objective: "", descriptionMd: "", summary: "", priority: "MEDIA", dueAt: "", responsibleId: "",
   accessClass: "INTERNO", visibility: "PRIVADA", deliverables: [], criteria: [], references: [], extensions: {}, extra: emptyExtra(),
   format: emptyFormat(), legal: emptyLegal(),
 });
@@ -87,7 +88,7 @@ const empty: FormState = emptyForm();
 function fromView(v: TaskView): FormState {
   const { extra, rest } = unpackExtra(v.extensions);
   return {
-    title: v.title ?? "", type: v.type ?? "", category: v.category ?? "", area: v.area ?? "", objective: v.objective ?? "", descriptionMd: v.descriptionMd ?? "",
+    title: v.title ?? "", type: v.type ?? "", category: v.category ?? "", area: v.area ?? "", objective: v.objective ?? "", descriptionMd: v.descriptionMd ?? "", summary:v.summary ?? "",
     priority: v.priority ?? "MEDIA", dueAt: v.dueAt ?? "", responsibleId: v.responsibleId ?? "", accessClass: v.accessClass ?? "INTERNO",
     visibility: v.visibility ?? "PRIVADA", deliverables: (v.deliverables as Deliverable[]) ?? [], criteria: (v.acceptanceCriteria as Criterion[]) ?? [],
     references: (v.references as Reference[]) ?? [], extensions: rest, extra, format: formatFromView(v), legal: emptyLegal(),
@@ -96,12 +97,12 @@ function fromView(v: TaskView): FormState {
 
 const FIELD_MEMORY = "ws.tasks.studyField";
 const toDraft = (f: FormState): TaskDraft => ({
-  title: f.title, type: f.type, area: f.area, objective: f.objective, descriptionMd: f.descriptionMd, priority: f.priority, dueAt: f.dueAt,
+  title: f.title, type: f.type, area: f.area, objective: f.objective, descriptionMd: f.descriptionMd, summary: f.summary, priority: f.priority, dueAt: f.dueAt,
   accessClass: f.accessClass, visibility: f.visibility, deliverables: f.deliverables.map((d) => d.text), criteria: f.criteria.map((c) => c.text),
   references: f.references, extensions: f.extensions, startAt: f.extra.startAt,
 });
 const fromDraft = (d: TaskDraft, f: FormState): FormState => ({
-  ...f, title: d.title, type: d.type, area: d.area, objective: d.objective, descriptionMd: d.descriptionMd, priority: d.priority, dueAt: d.dueAt,
+  ...f, title: d.title, type: d.type, area: d.area, objective: d.objective, descriptionMd: d.descriptionMd, summary:d.summary, priority: d.priority, dueAt: d.dueAt,
   accessClass: d.accessClass, visibility: d.visibility, deliverables: d.deliverables.map((text) => ({ text })),
   criteria: d.criteria.map((text) => ({ text, done: f.criteria.find((c) => c.text === text)?.done ?? false })), references: d.references, extensions: d.extensions,
 });
@@ -133,6 +134,7 @@ function formFromHandoff(d: Partial<TaskDraft>, f: FormState = empty): FormState
     area,
     objective: str(d.objective, 500) ?? f.objective,
     descriptionMd: str(d.descriptionMd, 20_000) ?? f.descriptionMd,
+    summary: str(d.summary,120) ?? f.summary, 
     priority: oneOf(PRIORITIES, d.priority) ?? f.priority,
     dueAt: typeof d.dueAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.dueAt) ? d.dueAt : f.dueAt,
     accessClass,
@@ -323,7 +325,7 @@ export function TaskForm({ mode, initial, onSaved, templateId, draftId: draftIdP
       case "SET_ACCESS": return { ...f, accessClass: q.accessClass, visibility: f.visibility === "EMPRESA" || f.visibility === "PUBLICA" ? "DEPARTAMENTO" : f.visibility };
     }
   }), []);
-  const hasContent = Boolean(form.title.trim() || form.objective.trim() || form.descriptionMd.trim() || form.deliverables.length || form.criteria.length);
+  const hasContent = Boolean(form.title.trim() || form.objective.trim() || form.descriptionMd.trim() || form.summary.trim() || form.deliverables.length || form.criteria.length);
 
   const setExtra = <K extends keyof TaskExtra>(k: K, v: TaskExtra[K]) => setForm((f) => ({ ...f, extra: { ...f.extra, [k]: v } }));
   const setLegal = (patch: Partial<LegalChoice>) => setForm((f) => ({ ...f, legal: { ...f.legal, ...patch } }));
@@ -348,7 +350,7 @@ export function TaskForm({ mode, initial, onSaved, templateId, draftId: draftIdP
   }, [focusReq]);
 
   const values: TaskFormValues = {
-    title: form.title, type: form.type, category: form.category, objective: form.objective, descriptionMd: form.descriptionMd, dueAt: form.dueAt,
+    title: form.title, type: form.type, category: form.category, objective: form.objective, descriptionMd: form.descriptionMd, summary: form.summary,dueAt: form.dueAt,
     accessClass: form.accessClass, visibility: form.visibility, deliverables: form.deliverables, criteria: form.criteria, references: form.references,
     otherExtensions: bodyExtensions(false), extra: form.extra, legal: mode === "create" ? form.legal : emptyLegal(), format: form.format,
   };
@@ -366,7 +368,7 @@ export function TaskForm({ mode, initial, onSaved, templateId, draftId: draftIdP
   function body(draft?: boolean): TaskRequest {
     return {
       title: form.title, type: form.type || undefined, category: form.category || undefined, area: form.area || undefined, objective: form.objective || undefined,
-      descriptionMd: form.descriptionMd || undefined, priority: form.priority, dueAt: form.dueAt || undefined,
+      descriptionMd: form.descriptionMd || undefined, summary: form.summary || priority: form.priority, dueAt: form.dueAt || undefined,
       responsibleId: form.responsibleId || undefined, accessClass: form.accessClass, visibility: form.visibility,
       deliverables: form.deliverables.filter((d) => d.text.trim()), acceptanceCriteria: form.criteria.filter((c) => c.text.trim()),
       references: form.references.filter((r) => r.url.trim()), extensions: bodyExtensions(true), ...formatToRequest(form.format), draft, version,
@@ -569,6 +571,11 @@ export function TaskForm({ mode, initial, onSaved, templateId, draftId: draftIdP
           <div data-field="descriptionMd">
             <Field label={t("tasks.form.description")} hint={t("taskForm.descriptionHint")} error={err("descriptionMd")}>
               {({ id, describedBy, invalid }) => <Textarea id={id} aria-describedby={describedBy} invalid={invalid} rows={5} value={form.descriptionMd} onChange={(e) => set("descriptionMd", e.target.value)} />}
+            </Field>
+          </div>
+            <div data-field="summary">
+            <Field label={t("tasks.form.summary")} hint={t("taskForm.summary")} error={err("summary")}>
+              {({ id, describedBy, invalid }) => <Textarea id={id} aria-describedby={describedBy} invalid={invalid} rows={120} value={form.summary} onChange={(e) => set("summary", e.target.value)} />}
             </Field>
           </div>
         </div>
